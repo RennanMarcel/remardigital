@@ -114,7 +114,159 @@ section{padding:100px 0}
 footer{padding:50px 0 40px;border-top:1px solid var(--borda);margin-top:100px}
 footer .box{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--cinza);font-size:14px}
 footer img{height:72px;width:auto}
-.zap{position:fixed;right:22px;bottom:22px;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:30}
+/* ===== animações (17/12/2026) ===== */
+.menu-cel{min-width:44px;min-height:44px}
+/* botão ímã */
+.ima-alvo{transition:box-shadow .15s!important;will-change:transform}
+.btn.ima-alvo:hover{transform:none}
+.ima-txt{display:inline-flex;align-items:center;gap:10px;will-change:transform}
+/* fotos: carregar e revelar */
+.pc img{aspect-ratio:16/10;width:100%;object-fit:cover}
+.cel img{aspect-ratio:1/2;width:100%;object-fit:cover}
+.grade-posts img{aspect-ratio:4/5;width:100%;object-fit:cover}
+.foto{position:relative}
+.pc.foto{--topo:30px}
+.foto.carregando img{opacity:0}
+.foto.carregando::before,.foto.carregando::after{content:"";position:absolute;left:0;right:0;bottom:0;top:var(--topo,0);z-index:1}
+.foto.carregando::before{background:var(--esq,#ECE8DF)}
+.foto.carregando::after{background:linear-gradient(100deg,transparent 20%,var(--brilhoF,rgba(255,255,255,.65)) 50%,transparent 80%);transform:translateX(-100%);animation:brilho 1.3s ease-in-out infinite}
+.vitrine .foto{--esq:#262626;--brilhoF:rgba(255,255,255,.07)}
+.foto.revelada img{animation:revela .25s ease-out both}
+@keyframes brilho{to{transform:translateX(100%)}}
+@keyframes revela{from{opacity:0;transform:translateY(8px)}}
+/* botão do WhatsApp com menu */
+.zap-wrap{position:fixed;right:22px;bottom:22px;z-index:30}
+.zap{width:60px;height:60px;border-radius:50%;background:#25D366;border:0;cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.zap>svg{grid-area:1/1;transition:opacity .2s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.zap .x{opacity:0;transform:rotate(-90deg) scale(.6)}
+.zap-wrap.aberto .zap .wpp{opacity:0;transform:rotate(90deg) scale(.6)}
+.zap-wrap.aberto .zap .x{opacity:1;transform:none}
+.zap-menu{position:absolute;right:0;bottom:72px;min-width:260px;background:#fff;border:1px solid var(--borda);border-radius:18px;padding:6px;box-shadow:0 18px 40px rgba(0,0,0,.2);transform-origin:100% 100%;transform:scale(.2);opacity:0;visibility:hidden;transition:transform .22s cubic-bezier(.4,0,1,1),opacity .2s,visibility 0s .22s}
+.zap-wrap.aberto .zap-menu{transform:scale(1);opacity:1;visibility:visible;transition:transform .32s cubic-bezier(.34,1.56,.64,1),opacity .18s,visibility 0s}
+.zap-menu a{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 14px;border-radius:12px;font-weight:700;font-size:15px;opacity:0;transform:translateY(6px);transition:opacity .12s,transform .12s}
+.zap-menu a:hover{background:var(--claro)}
+.zap-wrap.aberto .zap-menu a{opacity:1;transform:none;transition:opacity .22s,transform .22s cubic-bezier(.2,.8,.2,1);transition-delay:calc(80ms + var(--i) * 45ms)}
+/* balão com peso */
+.balao{position:fixed;left:0;top:0;z-index:40;max-width:230px;padding:10px 14px;border-radius:12px;background:var(--pr);color:#fff;font-size:13.5px;font-weight:600;line-height:1.35;pointer-events:none;opacity:0;transition:opacity .15s;transform-origin:50% 100%;will-change:transform}
+.balao::after{content:"";position:absolute;left:50%;bottom:-5px;width:12px;height:12px;margin-left:-6px;background:inherit;transform:rotate(45deg);border-radius:2px}
+.balao.ve{opacity:1}
+.d-area .balao{position:absolute;z-index:3}
+#interacoes.escuro .balao{background:var(--am);color:var(--pr)}
+:focus-visible{outline:3px solid var(--am);outline-offset:3px}
+
+/* ===== aba Interações (demonstração) ===== */
+#interacoes{--d-fundo:#F6F4EF;--d-cartao:#fff;--d-texto:#0D0D0D;--d-suave:#6B6B6B;--d-borda:#E7E3DA;--d-trilha:#c9c7c0;--d-verde:#1f9d55;--d-verm:#d64545;--d-brilho:rgba(255,255,255,.75);background:var(--claro);color:var(--d-texto);transition:background-color .3s,color .3s}
+#interacoes.escuro{--d-fundo:#0D0D0D;--d-cartao:#1a1a1a;--d-texto:#f3f3f3;--d-suave:#a9a9a9;--d-borda:#2e2e2e;--d-trilha:#474747;--d-brilho:rgba(255,255,255,.08);background:#111}
+#interacoes .intro{color:var(--d-suave)}
+#interacoes button{font:inherit}
+.d-grade{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:46px}
+.d-card{background:var(--d-cartao);border:1px solid var(--d-borda);border-radius:var(--raio);padding:24px;display:flex;flex-direction:column;gap:12px;transition:background-color .3s,border-color .3s}
+.d-card h3{font-size:19px;font-weight:800;display:flex;gap:10px;align-items:center}
+.d-num{flex:none;width:30px;height:30px;border-radius:9px;background:var(--am);color:var(--pr);display:grid;place-items:center;font-size:14px;font-weight:900}
+.d-oq{color:var(--d-suave);font-size:14.5px;line-height:1.5}
+.d-palco{min-height:230px;border-radius:16px;background:var(--d-fundo);display:grid;place-items:center;position:relative;overflow:hidden;padding:16px;transition:background-color .3s}
+.d-dica{font-size:13px;color:var(--d-suave)}
+.d-dica b{color:var(--d-texto)}
+.d-usado{align-self:flex-start;font-size:12px;font-weight:800;background:var(--pr);color:var(--am);padding:5px 11px;border-radius:999px}
+#interacoes.escuro .d-usado{background:var(--am);color:var(--pr)}
+.d-res{font-size:13px;color:var(--d-suave);min-height:18px;text-align:center}
+.d-col{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%}
+.d-sec-btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--d-borda);background:var(--d-cartao);color:var(--d-texto);font-weight:700;cursor:pointer}
+.d-chk{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--d-suave);min-height:44px;cursor:pointer}
+.d-chk input{width:20px;height:20px;accent-color:var(--am)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* 1 toggle */
+.d-linha-toggle{display:flex;align-items:center;gap:14px;font-weight:700}
+.d-toggle{width:72px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;border-radius:22px}
+.d-trilha{position:relative;width:64px;height:36px;border-radius:18px;background:var(--d-trilha);transition:background-color .35s}
+.d-toggle[aria-checked="true"] .d-trilha{background:var(--am)}
+.d-bola{position:absolute;left:4px;top:4px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+/* 2 segurar */
+.d-segurar{position:relative;overflow:hidden;min-width:230px;height:52px;border-radius:14px;border:2px solid var(--d-verm);background:transparent;color:var(--d-verm);font-weight:800;font-size:16px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:background-color .25s,border-color .25s,color .25s}
+.d-enche{position:absolute;inset:0;background:rgba(214,69,69,.28);transform:scaleX(0);transform-origin:left}
+.d-segurar .d-txt{position:relative}
+.d-segurar.ok{background:var(--d-verde);border-color:var(--d-verde);color:#fff}
+.d-segurar.ok .d-enche{opacity:0}
+/* 4 cascata */
+.d-cel{width:220px;height:300px;border:3px solid var(--d-texto);border-radius:28px;background:var(--d-cartao);position:relative;overflow:hidden}
+.d-cel-topo{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 6px 0 16px;border-bottom:1px solid var(--d-borda);position:relative;z-index:2;background:var(--d-cartao)}
+.d-logo{font-family:"JetBrains Mono",Consolas,monospace;font-weight:800;font-size:15px}
+.d-logo b{color:var(--am)}
+.d-hamb{width:44px;height:44px;border:0;background:none;font-size:22px;color:var(--d-texto);cursor:pointer;border-radius:10px}
+.d-menu{position:absolute;top:56px;left:0;right:0;bottom:0;background:var(--d-cartao);padding:12px;display:flex;flex-direction:column;gap:8px;z-index:1}
+.d-menu[hidden]{display:none}
+.d-menu a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;background:var(--d-fundo);color:var(--d-texto);font-weight:700}
+.d-menu a:first-child{background:var(--am);color:var(--pr)}
+.d-cel-corpo{padding:16px;display:flex;flex-direction:column;gap:10px}
+.d-cel-corpo i{display:block;height:12px;border-radius:6px;background:var(--d-borda)}
+.d-cel-corpo i.g{height:80px;border-radius:12px}
+/* 5 carregar e revelar */
+.d-produtos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.d-prod{display:grid}
+.d-prod>*{grid-area:1/1}
+.d-esq,.d-real{border-radius:12px;background:var(--d-cartao);padding:10px;display:flex;flex-direction:column;gap:8px}
+.d-esq{position:relative;overflow:hidden;visibility:hidden}
+.d-esq-img{height:64px;border-radius:8px;background:var(--d-borda)}
+.d-esq-l{height:11px;border-radius:6px;background:var(--d-borda)}
+.d-esq-l.curta{width:60%}
+.d-esq::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,var(--d-brilho) 50%,transparent 80%);transform:translateX(-100%);animation:brilho 1.3s ease-in-out infinite}
+.d-real{visibility:hidden;opacity:0}
+.d-p-img{height:64px;border-radius:8px;background:var(--d-fundo);display:grid;place-items:center;font-size:30px}
+.d-real b{font-size:12px;line-height:1.2}
+.d-real span{font-size:11px;color:var(--d-suave)}
+.d-prod.mostra-esq .d-esq{visibility:visible}
+.d-prod.pronto .d-real{visibility:visible;opacity:1;animation:revela .25s ease-out both;animation-delay:var(--d,0ms)}
+.d-linha-botoes{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+/* 6 botão vira carregando */
+.d-enviar{position:relative;width:220px;height:52px;border:0;background:transparent;padding:0;cursor:pointer;font-weight:800;font-size:16px;color:var(--pr)}
+.d-enviar::before{content:"";position:absolute;inset:0;background:var(--am);clip-path:inset(0 0 0 0 round 26px);transition:clip-path .38s cubic-bezier(.2,.8,.2,1),background-color .3s}
+.d-enviar.enviando::before{clip-path:inset(0 84px 0 84px round 26px)}
+.d-enviar.sucesso::before{background:var(--d-verde)}
+.d-enviar.erro::before{background:var(--d-verm)}
+.d-enviar.sucesso,.d-enviar.erro{color:#fff}
+.d-rotulo{position:relative;display:inline-flex;align-items:center;gap:8px;transition:opacity .15s}
+.d-enviar.enviando .d-rotulo{opacity:0}
+.d-spinner{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:3px solid rgba(13,13,13,.25);border-top-color:var(--pr);opacity:0;transition:opacity .15s;animation:gira .8s linear infinite}
+.d-enviar.enviando .d-spinner{opacity:1;transition-delay:.2s}
+@keyframes gira{to{transform:rotate(360deg)}}
+.d-check{width:20px;height:20px;display:none;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24}
+.d-enviar.sucesso .d-check{display:block;animation:risca .4s .25s ease-out forwards}
+@keyframes risca{to{stroke-dashoffset:0}}
+/* 7 menu que nasce do botão */
+.d-palco-fab{place-items:start center}
+.d-fab-wrap{position:absolute;right:16px;bottom:16px}
+.d-fab{width:56px;height:56px;border-radius:50%;border:0;background:var(--am);color:var(--pr);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.18);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.d-fab-wrap.aberto .d-fab{transform:rotate(45deg)}
+.d-fab-menu{position:absolute;right:0;bottom:68px;min-width:220px;background:var(--d-cartao);border:1px solid var(--d-borda);border-radius:16px;padding:6px;box-shadow:0 14px 34px rgba(0,0,0,.18);transform-origin:100% 100%;transform:scale(.2);opacity:0;visibility:hidden;transition:transform .22s cubic-bezier(.4,0,1,1),opacity .2s,visibility 0s .22s}
+.d-fab-wrap.aberto .d-fab-menu{transform:scale(1);opacity:1;visibility:visible;transition:transform .32s cubic-bezier(.34,1.56,.64,1),opacity .18s,visibility 0s}
+.d-fab-menu button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 14px;border:0;background:none;color:var(--d-texto);font-weight:600;border-radius:10px;text-align:left;cursor:pointer;opacity:0;transform:translateY(6px);transition:opacity .12s,transform .12s}
+.d-fab-menu button:hover{background:var(--d-fundo)}
+.d-fab-wrap.aberto .d-fab-menu button{opacity:1;transform:none;transition:opacity .22s,transform .22s cubic-bezier(.2,.8,.2,1);transition-delay:calc(80ms + var(--i) * 45ms)}
+/* 8 busca */
+.d-palco-topo{display:flex;flex-direction:column;justify-content:center;gap:16px}
+.d-barra{position:relative;width:100%;height:64px;background:var(--d-cartao);border:1px solid var(--d-borda);border-radius:14px;display:flex;align-items:center;padding:0 14px;gap:16px}
+.d-links{display:flex;gap:14px;font-size:14px;color:var(--d-suave)}
+.d-busca{position:absolute;top:9px;right:9px;height:44px;width:min(300px,calc(100% - 18px));display:flex;align-items:center;background:var(--d-fundo);border-radius:22px;clip-path:inset(0 0 0 calc(100% - 44px) round 22px);transition:clip-path .35s cubic-bezier(.2,.8,.2,1);z-index:2}
+.d-busca.aberta{clip-path:inset(0 0 0 0 round 22px)}
+.d-busca.aberta:focus-within{box-shadow:inset 0 0 0 2px var(--am)}
+.d-busca input{flex:1;min-width:0;height:44px;border:0;background:transparent;padding:0 6px 0 18px;font:inherit;font-size:15px;color:var(--d-texto);outline:none}
+.d-busca input::-webkit-search-cancel-button{display:none}
+.d-x{flex:none;width:44px;height:44px;border:0;background:none;color:var(--d-suave);font-size:16px;cursor:pointer;border-radius:50%;opacity:0;transition:opacity .15s}
+.d-busca.aberta .d-x{opacity:1;transition-delay:.15s}
+.d-lupa{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--am);color:var(--pr);display:grid;place-items:center;cursor:pointer}
+.d-busca button:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--d-texto)}
+/* 9 balão */
+.d-itens{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:50px}
+.d-item{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--d-borda);background:var(--d-cartao);color:var(--d-texto);font-weight:700;cursor:default}
+@media (max-width:1000px){.d-grade{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:680px){.d-grade{grid-template-columns:1fr}}
+@media (max-width:420px){.zap-menu{min-width:0;width:calc(100vw - 44px)}}
+@media (prefers-reduced-motion: reduce){
+ html{scroll-behavior:auto}
+ .foto.carregando::after,.d-esq::after,.d-spinner,.foto.revelada img,.d-prod.pronto .d-real{animation:none}
+ .d-check{animation:none;stroke-dashoffset:0}
+ .zap>svg,.zap-menu,.zap-menu a,.d-enviar::before,.d-fab,.d-fab-menu,.d-fab-menu button,.d-busca,.d-x,.d-trilha{transition:none!important}
+}
 
 @media (max-width:900px){
  nav{display:none}.menu-cel{display:block}
@@ -140,11 +292,12 @@ footer img{height:72px;width:auto}
    <a href="#servicos">Serviços</a>
    <a href="#trabalhos">Trabalhos</a>
    <a href="#redes">Redes sociais</a>
+   <a href="#interacoes">Interações</a>
    <a href="#como">Como funciona</a>
    <a href="https://instagram.com/remardigital7" target="_blank">Instagram</a>
    <a class="btn btn-am" href="https://wa.me/5581996107269?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Remar%20Digital" target="_blank">Pedir orçamento</a>
   </nav>
-  <button class="menu-cel" aria-label="Abrir menu" onclick="document.getElementById('menu').classList.toggle('aberto')">☰</button>
+  <button class="menu-cel" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">☰</button>
  </div>
 </header>
 
@@ -155,7 +308,7 @@ footer img{height:72px;width:auto}
    <h1 style="margin-top:14px">Seu negócio <em>remando</em> pra frente na internet.</h1>
    <p>A Remar Digital cria sites que vendem, logos que ficam na cabeça e posts que fazem o cliente parar de rolar a tela. Tudo pensado para o pequeno negócio de Pernambuco.</p>
    <div class="acoes">
-    <a class="btn btn-am" href="https://wa.me/5581996107269?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento" target="_blank">Quero um orçamento</a>
+    <a class="btn btn-am ima-alvo" href="https://wa.me/5581996107269?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento" target="_blank"><span class="ima-txt">Quero um orçamento</span></a>
     <a class="btn btn-linha" href="#trabalhos">Ver trabalhos</a>
    </div>
    <div class="selos">
@@ -252,6 +405,156 @@ footer img{height:72px;width:auto}
  </div>
 </section>
 
+<section id="interacoes">
+ <div class="box">
+  <span class="etiqueta">Interações</span>
+  <h2>Sites que dão vontade<br>de clicar.</h2>
+  <p class="intro">Pequenos movimentos deixam o site com cara de profissional e mais fácil de usar. Toque, segure e passe o mouse: tudo aqui funciona de verdade.</p>
+  <div class="d-grade">
+
+   <div class="d-card">
+    <h3><span class="d-num">1</span> Botão elástico</h3>
+    <p class="d-oq">Interruptor de liga/desliga com efeito de borracha. Bom para tema escuro, avisos e opções.</p>
+    <div class="d-palco">
+     <div class="d-linha-toggle">
+      <span id="d-rot-tema">Tema escuro</span>
+      <button class="d-toggle" type="button" role="switch" aria-checked="false" aria-labelledby="d-rot-tema"><span class="d-trilha"><span class="d-bola"></span></span></button>
+     </div>
+    </div>
+    <p class="d-dica"><b>Teste:</b> ligue e veja esta parte do site ficar escura.</p>
+   </div>
+
+   <div class="d-card">
+    <h3><span class="d-num">2</span> Segurar para confirmar</h3>
+    <p class="d-oq">Evita apagar ou confirmar algo sem querer: só funciona segurando até encher.</p>
+    <div class="d-palco">
+     <div class="d-col">
+      <button class="d-segurar" type="button" aria-describedby="d-seg-ajuda"><span class="d-enche"></span><span class="d-txt">Excluir item</span></button>
+      <p class="d-dica" id="d-seg-ajuda">Segure para confirmar</p>
+      <p class="d-res" id="d-seg-estado" aria-live="polite"></p>
+     </div>
+    </div>
+    <p class="d-dica"><b>Teste:</b> segure um pouco e solte; depois segure até o fim.</p>
+   </div>
+
+   <div class="d-card">
+    <h3><span class="d-num">3</span> Botão ímã</h3>
+    <p class="d-oq">O botão principal é puxado pelo mouse quando ele chega perto e chama o clique.</p>
+    <div class="d-palco">
+     <a class="btn btn-am ima-alvo" href="#contato"><span class="ima-txt">Quero meu site →</span></a>
+    </div>
+    <p class="d-dica" id="d-ima-aviso"><b>Teste:</b> passe o mouse em volta do botão, sem encostar.</p>
+    <span class="d-usado">Neste site: botões de orçamento</span>
+   </div>
+
+   <div class="d-card">
+    <h3><span class="d-num">4</span> Menu em cascata</h3>
+    <p class="d-oq">No celular, os itens do menu entram e saem em fila, um correndo atrás do outro.</p>
+    <div class="d-palco">
+     <div class="d-cel">
+      <div class="d-cel-topo">
+       <span class="d-logo">remar<b>_</b></span>
+       <button class="d-hamb" type="button" aria-expanded="false" aria-controls="d-menu" aria-label="Abrir menu">☰</button>
+      </div>
+      <div id="d-menu" class="d-menu" hidden>
+       <a href="#">Início</a><a href="#">Serviços</a><a href="#">Portfólio</a><a href="#">Contato</a>
+      </div>
+      <div class="d-cel-corpo"><i class="g"></i><i></i><i style="width:70%"></i><i style="width:85%"></i></div>
+     </div>
+    </div>
+    <p class="d-dica"><b>Teste:</b> toque no ☰ para abrir e no ✕ para fechar.</p>
+    <span class="d-usado">Neste site: menu do celular</span>
+   </div>
+
+   <div class="d-card">
+    <h3><span class="d-num">5</span> Carregar e revelar</h3>
+    <p class="d-oq">Enquanto as fotos carregam, aparece um brilho no lugar; depois elas entram suaves, sem a página pular.</p>
+    <div class="d-palco">
+     <div class="d-col">
+      <div class="d-produtos">
+       <div class="d-prod pronto"><div class="d-esq"><div class="d-esq-img"></div><div class="d-esq-l"></div><div class="d-esq-l curta"></div></div><div class="d-real"><div class="d-p-img">🧀</div><b>Produto</b><span>Peça de 1 kg</span></div></div>
+       <div class="d-prod pronto"><div class="d-esq"><div class="d-esq-img"></div><div class="d-esq-l"></div><div class="d-esq-l curta"></div></div><div class="d-real"><div class="d-p-img">🍕</div><b>Produto</b><span>Pacote</span></div></div>
+       <div class="d-prod pronto"><div class="d-esq"><div class="d-esq-img"></div><div class="d-esq-l"></div><div class="d-esq-l curta"></div></div><div class="d-real"><div class="d-p-img">🥖</div><b>Produto</b><span>Unidade</span></div></div>
+      </div>
+      <div class="d-linha-botoes">
+       <button class="d-sec-btn" type="button" id="d-carga-lenta">Carregar devagar</button>
+       <button class="d-sec-btn" type="button" id="d-carga-rapida">Carregar rápido</button>
+      </div>
+      <p class="d-res" id="d-carga-estado" aria-live="polite"></p>
+     </div>
+    </div>
+    <p class="d-dica"><b>Teste:</b> no "rápido" o brilho nem aparece, para não piscar.</p>
+    <span class="d-usado">Neste site: fotos dos trabalhos e dos posts</span>
+   </div>
+
+   <div class="d-card">
+    <h3><span class="d-num">6</span> Botão vira "carregando"</h3>
+    <p class="d-oq">Ao enviar um pedido, o botão mostra que está enviando e confirma quando deu certo. Não deixa clicar duas vezes.</p>
+    <div class="d-palco">
+     <div class="d-col">
+      <button class="d-enviar" type="button"><span class="d-rotulo"><svg class="d-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="d-rot-txt">Enviar pedido</span></span><span class="d-spinner" aria-hidden="true"></span></button>
+      <label class="d-chk"><input type="checkbox" id="d-simular-erro"> Simular erro</label>
+      <p class="sr" id="d-anuncio" aria-live="polite"></p>
+     </div>
+    </div>
+    <p class="d-dica"><b>Teste:</b> clique; depois marque "Simular erro" e clique de novo.</p>
+   </div>
+
+   <div class="d-card">
+    <h3><span class="d-num">7</span> Menu que nasce do botão</h3>
+    <p class="d-oq">As opções saem de dentro do próprio botão e voltam para ele ao fechar.</p>
+    <div class="d-palco d-palco-fab">
+     <p class="d-res" id="d-fab-res" aria-live="polite">Toque no botão amarelo ↘</p>
+     <div class="d-fab-wrap">
+      <div class="d-fab-menu" role="menu" id="d-fab-menu" aria-label="Opções">
+       <button type="button" role="menuitem">💬 Chamar no WhatsApp</button>
+       <button type="button" role="menuitem">📋 Ver catálogo</button>
+       <button type="button" role="menuitem">📍 Como chegar</button>
+      </div>
+      <button class="d-fab" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="d-fab-menu" aria-label="Abrir opções"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+     </div>
+    </div>
+    <p class="d-dica"><b>Teste:</b> fecha clicando fora, apertando Esc ou escolhendo uma opção.</p>
+    <span class="d-usado">Neste site: botão verde do WhatsApp</span>
+   </div>
+
+   <div class="d-card">
+    <h3><span class="d-num">8</span> Busca que abre</h3>
+    <p class="d-oq">A lupa vira campo de busca só quando precisa. Ótimo para catálogos de produtos.</p>
+    <div class="d-palco d-palco-topo">
+     <div class="d-barra">
+      <span class="d-logo">remar<b>_</b></span>
+      <div class="d-links" aria-hidden="true"><span>Início</span><span>Produtos</span></div>
+      <form class="d-busca" role="search" aria-label="Buscar produtos">
+       <input type="search" placeholder="Buscar produto..." aria-label="Buscar produto" tabindex="-1">
+       <button type="button" class="d-x" aria-label="Limpar ou fechar a busca" tabindex="-1">✕</button>
+       <button type="button" class="d-lupa" aria-label="Abrir busca" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+      </form>
+     </div>
+     <p class="d-res" id="d-busca-res" aria-live="polite"></p>
+    </div>
+    <p class="d-dica"><b>Teste:</b> abra, digite e aperte Enter; depois toque no ✕ duas vezes.</p>
+   </div>
+
+   <div class="d-card">
+    <h3><span class="d-num">9</span> Balão com peso</h3>
+    <p class="d-oq">Uma dica que acompanha o mouse e balança como se tivesse peso.</p>
+    <div class="d-palco d-area" id="d-area-balao">
+     <div class="d-itens">
+      <button class="d-item" type="button" data-dica="Entrega: aqui vai uma explicação curta sobre a entrega.">🚚 Entrega</button>
+      <button class="d-item" type="button" data-dica="Pagamento: aqui vão as formas de pagamento.">💳 Pagamento</button>
+      <button class="d-item" type="button" data-dica="Atendimento: aqui vai o horário de atendimento.">💬 Atendimento</button>
+     </div>
+     <div class="balao" role="tooltip" id="d-balao"></div>
+    </div>
+    <p class="d-dica"><b>Teste:</b> passe o mouse de um lado para o outro, rápido e devagar. No celular, toque.</p>
+    <span class="d-usado">Neste site: passe o mouse nos posts</span>
+   </div>
+
+  </div>
+ </div>
+</section>
+
 <section class="processo" id="como">
  <div class="box">
   <span class="etiqueta">Como funciona</span>
@@ -284,7 +587,7 @@ footer img{height:72px;width:auto}
    <h2>Bora remar juntos?</h2>
    <p>Chama no WhatsApp, conta sobre o seu negócio e receba uma proposta sem compromisso.</p>
   </div>
-  <a class="btn" href="https://wa.me/5581996107269?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento" target="_blank">Falar no WhatsApp</a>
+  <a class="btn ima-alvo" href="https://wa.me/5581996107269?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento" target="_blank"><span class="ima-txt">Falar no WhatsApp</span></a>
  </div>
 </div>
 
@@ -296,6 +599,331 @@ footer img{height:72px;width:auto}
  </div>
 </footer>
 
-<a class="zap" href="https://wa.me/5581996107269" target="_blank" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.8 11.9 11.9 0 004.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 001.8-1.3 2.2 2.2 0 00.2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+<div class="zap-wrap">
+ <div class="zap-menu" role="menu" id="zap-menu" aria-label="Fale com a Remar">
+  <a role="menuitem" href="https://wa.me/5581996107269?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento" target="_blank" rel="noopener">💬 Pedir orçamento no WhatsApp</a>
+  <a role="menuitem" href="https://instagram.com/remardigital7" target="_blank" rel="noopener">📸 Ver o Instagram</a>
+  <a role="menuitem" href="#trabalhos">🖥️ Ver trabalhos</a>
+ </div>
+ <button class="zap" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="zap-menu" aria-label="Abrir opções de contato"><svg class="x" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><svg class="wpp" width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.8 11.9 11.9 0 004.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 001.8-1.3 2.2 2.2 0 00.2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></button>
+</div>
+
+<div class="balao" role="tooltip" id="balao-posts"></div>
+
+<script>
+(() => {
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const mqMov = matchMedia('(prefers-reduced-motion: reduce)');
+const reduz = () => mqMov.matches;
+const d = ms => reduz() ? 0 : ms;
+const mouseFino = matchMedia('(pointer: fine)').matches;
+
+/* ---------- 3 · botão ímã ---------- */
+function ima(el) {
+  const txt = $('.ima-txt', el);
+  const alvo = { x: 0, y: 0 }, pos = { x: 0, y: 0 }, vel = { x: 0, y: 0 };
+  let rodando = false;
+  const passo = () => {
+    vel.x += (alvo.x - pos.x) * 0.15; vel.y += (alvo.y - pos.y) * 0.15;
+    vel.x *= 0.72; vel.y *= 0.72; pos.x += vel.x; pos.y += vel.y;
+    el.style.transform = `translate(${pos.x}px,${pos.y}px)`;
+    if (txt) txt.style.transform = `translate(${-pos.x * 0.35}px,${-pos.y * 0.35}px)`;
+    if (Math.abs(vel.x) + Math.abs(vel.y) < 0.01 && Math.abs(alvo.x - pos.x) + Math.abs(alvo.y - pos.y) < 0.01) { rodando = false; return; }
+    requestAnimationFrame(passo);
+  };
+  document.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const r = el.getBoundingClientRect();
+    if (!r.width) return;
+    const L = r.left - pos.x, T = r.top - pos.y, R = r.right - pos.x, B = r.bottom - pos.y;
+    const dentro = e.clientX > L - 80 && e.clientX < R + 80 && e.clientY > T - 80 && e.clientY < B + 80;
+    if (dentro && !reduz()) {
+      alvo.x = clamp((e.clientX - (L + R) / 2) * 0.12, -12, 12);
+      alvo.y = clamp((e.clientY - (T + B) / 2) * 0.2, -10, 10);
+    } else { alvo.x = 0; alvo.y = 0; }
+    if (!rodando && (alvo.x || alvo.y || pos.x || pos.y)) { rodando = true; requestAnimationFrame(passo); }
+  }, { passive: true });
+}
+if (mouseFino) $$('.ima-alvo').forEach(ima);
+else $('#d-ima-aviso').innerHTML = '<b>No celular</b> o botão fica parado de propósito. Abra no computador para ver o ímã.';
+
+/* ---------- 4 · menu do celular em cascata ---------- */
+function cascata(painel, botao, itens, opcoes) {
+  let aberto = false, ocupado = false;
+  async function abrir() {
+    ocupado = true; opcoes.mostrar(); painel.inert = true;
+    botao.setAttribute('aria-expanded', 'true'); botao.setAttribute('aria-label', 'Fechar menu'); botao.textContent = '✕';
+    const ans = [
+      painel.animate([{ opacity: 0 }, { opacity: 1 }], { duration: d(200), easing: 'ease-out' }),
+      ...itens.map((a, i) => a.animate(
+        [{ transform: 'translateX(-28px)', opacity: 0 }, { transform: 'none', opacity: 1 }],
+        { duration: d(380), delay: d(i * 55), easing: 'cubic-bezier(0,0,.2,1)', fill: 'backwards' }))
+    ];
+    await Promise.all(ans.map(a => a.finished));
+    painel.inert = false; aberto = true; ocupado = false;
+    itens[0].focus({ preventScroll: true });
+  }
+  async function fechar(voltarFoco = true) {
+    ocupado = true; painel.inert = true;
+    botao.setAttribute('aria-expanded', 'false'); botao.setAttribute('aria-label', 'Abrir menu'); botao.textContent = '☰';
+    const ans = itens.map((a, i) => a.animate(
+      [{ transform: 'none', opacity: 1 }, { transform: 'translateX(-110%)', opacity: 0 }],
+      { duration: d(340), delay: d(i * 55), easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }));
+    await Promise.all(ans.map(a => a.finished));
+    await painel.animate([{ opacity: 1 }, { opacity: 0 }], { duration: d(150), fill: 'forwards' }).finished;
+    opcoes.esconder();
+    painel.getAnimations({ subtree: true }).forEach(a => a.cancel());
+    painel.inert = false; aberto = false; ocupado = false;
+    if (voltarFoco) botao.focus({ preventScroll: true });
+  }
+  botao.addEventListener('click', () => { if (ocupado) return; aberto ? fechar() : abrir(); });
+  itens.forEach(a => a.addEventListener('click', e => { if (opcoes.cancelarLink) e.preventDefault(); if (aberto && !ocupado) fechar(false); }));
+  painel.addEventListener('keydown', e => { if (e.key === 'Escape' && aberto && !ocupado) fechar(); });
+  return { estaAberto: () => aberto, fechar };
+}
+const menuSite = $('#menu'), botaoMenu = $('.menu-cel');
+const cascSite = cascata(menuSite, botaoMenu, $$('a', menuSite), {
+  mostrar: () => menuSite.classList.add('aberto'),
+  esconder: () => menuSite.classList.remove('aberto')
+});
+botaoMenu.addEventListener('keydown', e => { if (e.key === 'Escape' && cascSite.estaAberto()) cascSite.fechar(); });
+addEventListener('resize', () => { if (innerWidth > 900 && menuSite.classList.contains('aberto')) { menuSite.classList.remove('aberto'); botaoMenu.textContent = '☰'; botaoMenu.setAttribute('aria-expanded', 'false'); } });
+
+/* ---------- 5 · fotos: carregar e revelar ---------- */
+$$('.vitrine .pc, .vitrine .cel, .case-img .pc, .case-img .cel, .grade-posts figure').forEach(f => {
+  const img = $('img', f);
+  if (!img) return;
+  f.classList.add('foto');
+  if (img.complete && img.naturalWidth) return;
+  const t = setTimeout(() => f.classList.add('carregando'), 300);
+  const fim = () => { clearTimeout(t); f.classList.remove('carregando'); f.classList.add('revelada'); };
+  img.addEventListener('load', fim, { once: true });
+  img.addEventListener('error', fim, { once: true });
+});
+
+/* ---------- 7 · botão do WhatsApp com menu ---------- */
+function menuDoBotao(wrap, botao, itens, rotulos, aoEscolher) {
+  itens.forEach((b, i) => b.style.setProperty('--i', i));
+  const aberto = () => wrap.classList.contains('aberto');
+  const abrir = () => { wrap.classList.add('aberto'); botao.setAttribute('aria-expanded', 'true'); botao.setAttribute('aria-label', rotulos[1]); itens[0].focus({ preventScroll: true }); };
+  const fechar = (volta = true) => { wrap.classList.remove('aberto'); botao.setAttribute('aria-expanded', 'false'); botao.setAttribute('aria-label', rotulos[0]); if (volta) botao.focus({ preventScroll: true }); };
+  botao.addEventListener('click', () => aberto() ? fechar() : abrir());
+  itens.forEach(b => b.addEventListener('click', () => { if (aoEscolher) aoEscolher(b); fechar(false); }));
+  wrap.addEventListener('keydown', e => {
+    if (!aberto()) return;
+    if (e.key === 'Escape') { e.preventDefault(); fechar(); return; }
+    const i = itens.indexOf(document.activeElement), n = itens.length;
+    if (e.key === 'ArrowDown') { e.preventDefault(); itens[(i + 1) % n].focus(); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); itens[(i - 1 + n) % n].focus(); }
+  });
+  document.addEventListener('pointerdown', e => { if (aberto() && !wrap.contains(e.target)) fechar(false); });
+}
+menuDoBotao($('.zap-wrap'), $('.zap'), $$('.zap-menu a'), ['Abrir opções de contato', 'Fechar opções de contato']);
+
+/* ---------- 9 · balão com peso ---------- */
+function criaBalao(el, caixa) {
+  let p = { x: 0, y: 0 }, v = { x: 0, y: 0 }, a = { x: 0, y: 0 }, rot = 0, rv = 0, rodando = false;
+  function alvo(x, y) {
+    const { w: W, h: H } = caixa(), w = el.offsetWidth, h = el.offsetHeight;
+    a.x = clamp(x - w / 2, 8, W - w - 8);
+    a.y = clamp(y - h - 16, 8, H - h - 8);
+  }
+  function passo() {
+    v.x += (a.x - p.x) * 0.12; v.y += (a.y - p.y) * 0.12;
+    v.x *= 0.74; v.y *= 0.74; p.x += v.x; p.y += v.y;
+    const rAlvo = reduz() ? 0 : clamp(-v.x * 0.8, -6, 6);
+    rv += (rAlvo - rot) * 0.18; rv *= 0.78; rot += rv;
+    if (reduz()) rot = 0;
+    el.style.transform = `translate(${p.x}px,${p.y}px) rotate(${rot}deg)`;
+    const parado = Math.abs(v.x) + Math.abs(v.y) + Math.abs(rv) + Math.abs(rot) < 0.02 && Math.abs(a.x - p.x) + Math.abs(a.y - p.y) < 0.05;
+    if (parado) { rodando = false; return; }
+    requestAnimationFrame(passo);
+  }
+  const zera = () => { p = { ...a }; v = { x: 0, y: 0 }; rot = 0; rv = 0; };
+  return {
+    seguir(x, y, txt) {
+      if (el.textContent !== txt) el.textContent = txt;
+      if (!el.classList.contains('ve')) { alvo(x, y); zera(); el.classList.add('ve'); }
+      alvo(x, y);
+      if (!rodando) { rodando = true; requestAnimationFrame(passo); }
+    },
+    fixo(x, y, txt) {
+      el.textContent = txt; alvo(x, y); zera();
+      el.style.transform = `translate(${p.x}px,${p.y}px)`;
+      el.classList.add('ve');
+    },
+    esconder() { el.classList.remove('ve'); }
+  };
+}
+// nos posts do site (só com mouse)
+const grade = $('.grade-posts');
+const balaoPosts = criaBalao($('#balao-posts'), () => ({ w: innerWidth, h: innerHeight }));
+if (grade) {
+  grade.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const fig = e.target.closest('figure');
+    if (!fig) { balaoPosts.esconder(); return; }
+    balaoPosts.seguir(e.clientX, e.clientY, $('img', fig).alt.replace(/^Post /, ''));
+  });
+  grade.addEventListener('pointerleave', () => balaoPosts.esconder());
+  addEventListener('scroll', () => balaoPosts.esconder(), { passive: true });
+}
+
+/* ========== aba Interações (demonstração) ========== */
+const sec = $('#interacoes');
+
+/* 1 · toggle elástico */
+const tg = $('.d-toggle'), bola = $('.d-bola');
+tg.addEventListener('click', () => {
+  const on = tg.getAttribute('aria-checked') !== 'true';
+  tg.setAttribute('aria-checked', String(on));
+  sec.classList.toggle('escuro', on);
+  const de = on ? 0 : 28, para = on ? 28 : 0, dir = on ? 1 : -1;
+  bola.getAnimations().forEach(a => a.cancel());
+  bola.style.transform = `translateX(${para}px)`;
+  bola.animate([
+    { transform: `translateX(${de}px) scale(1,1)` },
+    { transform: `translateX(${(de + para) / 2}px) scale(1.5,.78)`, offset: .45 },
+    { transform: `translateX(${para + 3 * dir}px) scale(.9,1.08)`, offset: .78 },
+    { transform: `translateX(${para}px) scale(1,1)` }
+  ], { duration: d(420), easing: 'cubic-bezier(.3,.7,.4,1)' });
+});
+
+/* 2 · segurar para confirmar */
+const seg = $('.d-segurar'), enche = $('.d-enche', seg), segTxt = $('.d-txt', seg), segEst = $('#d-seg-estado');
+const DUR = 1200;
+let segTempo = null, segPronto = false;
+function segComecar() {
+  if (segPronto || segTempo) return;
+  enche.style.transition = `transform ${DUR}ms ${reduz() ? 'steps(6,end)' : 'linear'}`;
+  enche.style.transform = 'scaleX(1)';
+  segTempo = setTimeout(segConfirmar, DUR);
+  segEst.textContent = 'Segurando...';
+}
+function segSoltar() {
+  if (segPronto || !segTempo) return;
+  clearTimeout(segTempo); segTempo = null;
+  enche.style.transition = `transform ${d(220)}ms ease-out`;
+  enche.style.transform = 'scaleX(0)';
+  segEst.textContent = 'Soltou antes: nada aconteceu.';
+}
+function segConfirmar() {
+  segTempo = null; segPronto = true;
+  seg.classList.add('ok'); segTxt.textContent = '✓ Confirmado';
+  segEst.textContent = 'Feito! (é só uma demonstração)';
+  setTimeout(() => {
+    segPronto = false; seg.classList.remove('ok'); segTxt.textContent = 'Excluir item';
+    enche.style.transition = 'none'; enche.style.transform = 'scaleX(0)'; segEst.textContent = '';
+  }, 2500);
+}
+seg.addEventListener('pointerdown', e => { if (e.button !== 0) return; seg.setPointerCapture(e.pointerId); segComecar(); });
+['pointerup', 'pointercancel', 'lostpointercapture', 'blur'].forEach(ev => seg.addEventListener(ev, segSoltar));
+seg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) segComecar(); } });
+seg.addEventListener('keyup', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); segSoltar(); } });
+seg.addEventListener('contextmenu', e => e.preventDefault());
+
+/* 4 · cascata (celular de exemplo) */
+const dMenu = $('#d-menu');
+cascata(dMenu, $('.d-hamb'), $$('a', dMenu), {
+  mostrar: () => { dMenu.hidden = false; },
+  esconder: () => { dMenu.hidden = true; },
+  cancelarLink: true
+});
+
+/* 5 · carregar e revelar */
+const prods = $$('.d-prod'), cargaEst = $('#d-carga-estado');
+let cargaT = [];
+function carregar(ms) {
+  cargaT.forEach(clearTimeout); cargaT = [];
+  prods.forEach(p => p.className = 'd-prod');
+  cargaEst.textContent = 'Carregando...';
+  cargaT.push(setTimeout(() => prods.forEach(p => p.classList.add('mostra-esq')), 300));
+  cargaT.push(setTimeout(() => {
+    prods.forEach((p, i) => { p.style.setProperty('--d', (i * 60) + 'ms'); p.className = 'd-prod pronto'; });
+    cargaEst.textContent = ms < 300 ? 'Carregou rápido: foi direto, sem brilho.' : 'Pronto!';
+  }, ms));
+}
+$('#d-carga-lenta').addEventListener('click', () => carregar(1800));
+$('#d-carga-rapida').addEventListener('click', () => carregar(200));
+if ('IntersectionObserver' in window) {
+  const obs = new IntersectionObserver(ents => { if (ents.some(en => en.isIntersecting)) { carregar(1800); obs.disconnect(); } }, { threshold: .4 });
+  obs.observe($('.d-produtos'));
+}
+
+/* 6 · botão vira carregando */
+const env = $('.d-enviar'), envTxt = $('.d-rot-txt', env), anuncio = $('#d-anuncio'), simErro = $('#d-simular-erro');
+let envEstado = 'parado';
+env.addEventListener('click', () => {
+  if (envEstado === 'enviando' || envEstado === 'sucesso') return;
+  envEstado = 'enviando';
+  env.className = 'd-enviar enviando'; env.setAttribute('aria-disabled', 'true');
+  anuncio.textContent = 'Enviando...';
+  setTimeout(() => {
+    env.removeAttribute('aria-disabled');
+    if (simErro.checked) {
+      envEstado = 'erro'; env.className = 'd-enviar erro'; envTxt.textContent = '⚠ Tentar de novo';
+      anuncio.textContent = 'Erro ao enviar. Tente de novo.';
+    } else {
+      envEstado = 'sucesso'; env.className = 'd-enviar sucesso'; envTxt.textContent = 'Pronto!';
+      anuncio.textContent = 'Pedido enviado.';
+      setTimeout(() => { envEstado = 'parado'; env.className = 'd-enviar'; envTxt.textContent = 'Enviar pedido'; }, 2000);
+    }
+  }, 1600);
+});
+
+/* 7 · menu que nasce do botão (exemplo) */
+const fabRes = $('#d-fab-res');
+menuDoBotao($('.d-fab-wrap'), $('.d-fab'), $$('#d-fab-menu button'), ['Abrir opções', 'Fechar opções'],
+  b => { fabRes.textContent = 'Você escolheu: ' + b.textContent.trim(); });
+
+/* 8 · busca que abre */
+const busca = $('.d-busca'), bIn = $('input', busca), bX = $('.d-x'), bL = $('.d-lupa'), bRes = $('#d-busca-res');
+const buscaAberta = () => busca.classList.contains('aberta');
+function abrirBusca() {
+  busca.classList.add('aberta'); bIn.tabIndex = 0; bX.tabIndex = 0;
+  bL.setAttribute('aria-expanded', 'true'); bL.setAttribute('aria-label', 'Buscar');
+  bIn.focus({ preventScroll: true });
+}
+function fecharBusca(volta = true) {
+  busca.classList.remove('aberta'); bIn.tabIndex = -1; bX.tabIndex = -1;
+  bL.setAttribute('aria-expanded', 'false'); bL.setAttribute('aria-label', 'Abrir busca');
+  if (volta) bL.focus({ preventScroll: true });
+}
+const buscar = () => { bRes.textContent = `Você buscou: "${bIn.value.trim()}" (é só uma demonstração)`; };
+bL.addEventListener('click', () => { if (!buscaAberta()) abrirBusca(); else if (bIn.value.trim()) buscar(); else bIn.focus(); });
+busca.addEventListener('submit', e => { e.preventDefault(); if (bIn.value.trim()) buscar(); });
+bX.addEventListener('click', () => { if (bIn.value) { bIn.value = ''; bIn.focus(); } else fecharBusca(); });
+busca.addEventListener('keydown', e => { if (e.key === 'Escape' && buscaAberta()) { e.preventDefault(); if (bIn.value) bIn.value = ''; else fecharBusca(); } });
+document.addEventListener('pointerdown', e => { if (buscaAberta() && !busca.contains(e.target) && !bIn.value) fecharBusca(false); });
+
+/* 9 · balão com peso (exemplo) */
+const area = $('#d-area-balao');
+const balaoD = criaBalao($('#d-balao'), () => ({ w: area.clientWidth, h: area.clientHeight }));
+const limpaDesc = () => $$('.d-item').forEach(b => b.removeAttribute('aria-describedby'));
+area.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse') return;
+  const item = e.target.closest('.d-item');
+  if (!item) { balaoD.esconder(); limpaDesc(); return; }
+  const r = area.getBoundingClientRect();
+  item.setAttribute('aria-describedby', 'd-balao');
+  balaoD.seguir(e.clientX - r.left, e.clientY - r.top, item.dataset.dica);
+});
+area.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { balaoD.esconder(); limpaDesc(); } });
+function balaoFixo(item) {
+  const r = area.getBoundingClientRect(), ri = item.getBoundingClientRect();
+  item.setAttribute('aria-describedby', 'd-balao');
+  balaoD.fixo(ri.left - r.left + ri.width / 2, ri.top - r.top, item.dataset.dica);
+}
+area.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse') return;
+  const item = e.target.closest('.d-item');
+  item ? balaoFixo(item) : (balaoD.esconder(), limpaDesc());
+});
+area.addEventListener('focusin', e => { const item = e.target.closest('.d-item'); if (item && item.matches(':focus-visible')) balaoFixo(item); });
+area.addEventListener('focusout', () => { balaoD.esconder(); limpaDesc(); });
+})();
+</script>
 </body>
 </html>
