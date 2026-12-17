@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remar Digital · Sites, marcas e redes sociais</title>
+<meta name="description" content="Remar Digital: sites profissionais com painel, logos e posts para Instagram para pequenos negócios de Pernambuco.">
+<meta property="og:url" content="https://remardigital.com/">
+<meta property="og:title" content="Remar Digital · Sites, marcas e redes sociais">
+<meta property="og:description" content="Sites que vendem, marcas que marcam e posts que chamam atenção. Feito em Pernambuco.">
+<meta property="og:image" content="https://remardigital.com/img/logo-remar-digital-transparente.png">
+<link rel="icon" href="img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--am:#EDB000;--am2:#FFC93C;--pr:#0D0D0D;--pr2:#161616;--cinza:#6B6B6B;--claro:#F6F4EF;--borda:#E7E3DA;--raio:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--pr);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.box{width:min(1160px,92vw);margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:800;border-radius:999px;padding:16px 28px;font-size:16px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-am{background:var(--am);color:var(--pr);box-shadow:0 10px 30px rgba(237,176,0,.35)}
+.btn-linha{border:2px solid currentColor}
+.etiqueta{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--am)}
+h2{font-size:clamp(32px,4.4vw,52px);line-height:1.08;font-weight:900;letter-spacing:-.02em;margin:10px 0 16px}
+.intro{font-size:18px;color:var(--cinza);max-width:640px}
+
+/* topo */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--borda)}
+header .box{display:flex;align-items:center;justify-content:space-between;height:74px}
+header img{height:58px;width:auto}
+nav{display:flex;gap:28px;align-items:center;font-weight:600;font-size:15px}
+nav a:not(.btn):hover{color:var(--am)}
+nav .btn{padding:11px 20px;font-size:14px}
+.menu-cel{display:none;background:none;border:0;font-size:28px;cursor:pointer}
+
+/* capa */
+.capa{background:var(--pr);color:#fff;position:relative;overflow:hidden}
+.capa .box{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:90px 0 120px}
+.capa h1{font-size:clamp(42px,6vw,76px);line-height:1.02;font-weight:900;letter-spacing:-.03em}
+.capa h1 em{font-style:normal;color:var(--am)}
+.capa p{font-size:19px;color:#C9C9C9;margin:22px 0 34px;max-width:540px}
+.capa .acoes{display:flex;gap:14px;flex-wrap:wrap}
+.capa .acoes .btn-linha{color:#fff}
+.selos{display:flex;gap:26px;margin-top:40px;flex-wrap:wrap;color:#BDBDBD;font-size:14px;font-weight:600}
+.selos b{display:block;color:#fff;font-size:28px;font-weight:900}
+.vitrine{position:relative;height:460px}
+.vitrine .pc{position:absolute;right:0;top:10px;width:92%;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);border:1px solid #2a2a2a;background:#1b1b1b}
+.barra{height:30px;display:flex;gap:7px;align-items:center;padding:0 12px;background:#222}
+.barra i{width:10px;height:10px;border-radius:50%;background:#555}.barra i:first-child{background:var(--am)}
+.vitrine .cel{position:absolute;left:0;bottom:0;width:30%;border-radius:26px;overflow:hidden;border:7px solid #222;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.ondas{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:90px}
+
+/* serviços */
+section{padding:100px 0}
+.servicos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:46px}
+.serv{border:1px solid var(--borda);border-radius:var(--raio);padding:30px;transition:border-color .2s,transform .2s;background:#fff}
+.serv:hover{border-color:var(--am);transform:translateY(-4px)}
+.serv .ic{width:52px;height:52px;border-radius:14px;background:var(--pr);display:grid;place-items:center;margin-bottom:18px}
+.serv .ic svg{width:26px;height:26px;stroke:var(--am);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.serv h3{font-size:20px;font-weight:800;margin-bottom:8px}
+.serv p{color:var(--cinza);font-size:15.5px}
+
+/* cases */
+.cases{background:var(--claro)}
+.case{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center;margin-top:60px}
+.case.inv{grid-template-columns:.85fr 1.15fr}
+.case.inv .case-img{order:2}
+.case-img{position:relative}
+.case-img .pc{border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.18);border:1px solid var(--borda);background:#fff}
+.case-img .pc .barra{background:#ECE9E2}.case-img .pc .barra i{background:#cfcac0}.case-img .pc .barra i:first-child{background:var(--am)}
+.case-img .cel{position:absolute;right:-18px;bottom:-30px;width:27%;border-radius:22px;overflow:hidden;border:6px solid var(--pr);box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.case.inv .case-img .cel{right:auto;left:-18px}
+.case h3{font-size:34px;font-weight:900;letter-spacing:-.02em;line-height:1.1;margin:8px 0 12px}
+.case .tipo{font-size:14px;font-weight:700;color:var(--cinza)}
+.case p{color:#444;margin-bottom:18px}
+.case ul{list-style:none;display:grid;gap:9px;margin-bottom:26px}
+.case li{display:flex;gap:10px;font-weight:600;font-size:15.5px}
+.case li:before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--am) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' fill='none' stroke='%230D0D0D' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.no-ar{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:#0a7a3d;background:#E3F6EA;padding:5px 12px;border-radius:999px}
+.no-ar:before{content:"";width:8px;height:8px;border-radius:50%;background:#16a34a}
+.case .btn{background:var(--pr);color:#fff}
+
+/* redes */
+.grade-posts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:46px}
+.grade-posts figure{border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.08);transition:transform .2s}
+.grade-posts figure:hover{transform:scale(1.03)}
+.clientes-redes{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.clientes-redes span{border:1px solid var(--borda);border-radius:999px;padding:7px 16px;font-weight:700;font-size:14px}
+
+/* processo */
+.processo{background:var(--pr);color:#fff}
+.processo .intro{color:#BDBDBD}
+.passos{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:50px;counter-reset:p}
+.passo{border:1px solid #2b2b2b;border-radius:var(--raio);padding:28px;background:var(--pr2)}
+.passo:before{counter-increment:p;content:"0" counter(p);display:block;font-size:40px;font-weight:900;color:var(--am);margin-bottom:10px}
+.passo h3{font-size:19px;font-weight:800;margin-bottom:6px}
+.passo p{color:#BDBDBD;font-size:15px}
+
+/* diferenciais */
+.difs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:46px}
+.dif{background:var(--claro);border-radius:var(--raio);padding:30px}
+.dif b{display:block;font-size:20px;font-weight:800;margin-bottom:6px}
+.dif p{color:var(--cinza)}
+
+/* contato */
+.chamada{background:var(--am);border-radius:32px;padding:70px 60px;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center;position:relative;overflow:hidden}
+.chamada h2{margin:0 0 10px}
+.chamada p{font-size:18px;max-width:560px}
+.chamada .btn{background:var(--pr);color:#fff;justify-self:end}
+footer{padding:50px 0 40px;border-top:1px solid var(--borda);margin-top:100px}
+footer .box{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--cinza);font-size:14px}
+footer img{height:72px;width:auto}
+.zap{position:fixed;right:22px;bottom:22px;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:30}
+
+@media (max-width:900px){
+ nav{display:none}.menu-cel{display:block}
+ nav.aberto{display:flex;position:absolute;top:74px;left:0;right:0;flex-direction:column;background:#fff;padding:20px;border-bottom:1px solid var(--borda)}
+ .capa .box{grid-template-columns:1fr;padding:60px 0 110px}
+ .vitrine{height:320px}
+ .servicos,.difs{grid-template-columns:1fr}
+ .case,.case.inv{grid-template-columns:1fr;gap:50px}
+ .case.inv .case-img{order:0}
+ .grade-posts{grid-template-columns:repeat(2,1fr)}
+ .passos{grid-template-columns:1fr 1fr}
+ .chamada{grid-template-columns:1fr;padding:44px 28px}.chamada .btn{justify-self:start}
+ section{padding:70px 0}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="box">
+  <a href="#topo"><img src="img/logo-remar-digital-transparente.png" alt="Remar Digital"></a>
+  <nav id="menu">
+   <a href="#servicos">Serviços</a>
+   <a href="#trabalhos">Trabalhos</a>
+   <a href="#redes">Redes sociais</a>
+   <a href="#como">Como funciona</a>
+   <a href="https://instagram.com/remardigital7" target="_blank">Instagram</a>
+   <a class="btn btn-am" href="https://wa.me/5581996107269?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Remar%20Digital" target="_blank">Pedir orçamento</a>
+  </nav>
+  <button class="menu-cel" aria-label="Abrir menu" onclick="document.getElementById('menu').classList.toggle('aberto')">☰</button>
+ </div>
+</header>
+
+<div class="capa" id="topo">
+ <div class="box">
+  <div>
+   <span class="etiqueta">Sites · Marcas · Redes sociais</span>
+   <h1 style="margin-top:14px">Seu negócio <em>remando</em> pra frente na internet.</h1>
+   <p>A Remar Digital cria sites que vendem, logos que ficam na cabeça e posts que fazem o cliente parar de rolar a tela. Tudo pensado para o pequeno negócio de Pernambuco.</p>
+   <div class="acoes">
+    <a class="btn btn-am" href="https://wa.me/5581996107269?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento" target="_blank">Quero um orçamento</a>
+    <a class="btn btn-linha" href="#trabalhos">Ver trabalhos</a>
+   </div>
+   <div class="selos">
+    <div><b>100%</b>feito sob medida</div>
+   </div>
+  </div>
+  <div class="vitrine" aria-hidden="true">
+   <div class="pc"><div class="barra"><i></i><i></i><i></i></div><img src="img/emy-pc.jpg" alt=""></div>
+   <div class="cel"><img src="img/soft-cel.jpg" alt=""></div>
+  </div>
+ </div>
+ <svg class="ondas" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 50 C240 0 480 0 720 40 S1200 90 1440 30 V90 H0Z" fill="#fff"/><path d="M0 62 C260 20 470 22 720 55 S1180 96 1440 45" fill="none" stroke="#EDB000" stroke-width="4"/></svg>
+</div>
+
+<section id="servicos">
+ <div class="box">
+  <span class="etiqueta">O que a gente faz</span>
+  <h2>Tudo que seu negócio precisa<br>para aparecer bem.</h2>
+  <p class="intro">Do site ao post do Instagram, com a mesma cara e o mesmo cuidado.</p>
+  <div class="servicos">
+   <div class="serv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/></svg></div><h3>Sites profissionais</h3><p>Rápidos, bonitos no celular e feitos para o cliente chamar você no WhatsApp.</p></div>
+   <div class="serv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></div><h3>Painel para você editar</h3><p>Mude preços, fotos e textos sozinho, sem depender de ninguém. Veja pedidos e visitas.</p></div>
+   <div class="serv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l3 12h11l2-8H6"/></svg></div><h3>Catálogo e pedidos</h3><p>Seus produtos organizados, com carrinho que manda o pedido pronto no WhatsApp.</p></div>
+   <div class="serv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></div><h3>Logo e identidade visual</h3><p>Uma marca com a cara do seu negócio, em todas as versões que você vai precisar.</p></div>
+   <div class="serv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></div><h3>Posts e stories</h3><p>Artes para o Instagram que chamam atenção e mostram o que você vende.</p></div>
+   <div class="serv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/><path d="M2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20"/></svg></div><h3>Domínio e hospedagem</h3><p>A gente cuida do endereço (.com.br), coloca o site no ar e deixa tudo funcionando.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="cases" id="trabalhos">
+ <div class="box">
+  <span class="etiqueta">Trabalhos no ar</span>
+  <h2>Sites que já estão<br>trabalhando pelos clientes.</h2>
+
+  <div class="case">
+   <div class="case-img">
+    <div class="pc"><div class="barra"><i></i><i></i><i></i></div><img src="img/emy-pc.jpg" alt="Site da Emy Frios no computador"></div>
+    <div class="cel"><img src="img/emy-cel.jpg" alt="Site da Emy Frios no celular"></div>
+   </div>
+   <div>
+    <span class="no-ar">No ar</span>
+    <h3>Emy Frios</h3>
+    <div class="tipo">Distribuidora de frios · Recife e RMR</div>
+    <p style="margin-top:12px">Site com catálogo completo, em que o cliente monta o pedido e envia direto pelo WhatsApp. A dona cuida de tudo por um painel próprio.</p>
+    <ul>
+     <li>Catálogo com preços e fotos profissionais dos produtos</li>
+     <li>Carrinho que envia o pedido pronto no WhatsApp</li>
+     <li>Painel com pedidos, produtos e contador de visitas</li>
+     <li>Posts para o Instagram no mesmo estilo do site</li>
+    </ul>
+    <a class="btn" href="https://emyfrios.com.br" target="_blank">Ver site ao vivo ↗</a>
+   </div>
+  </div>
+
+  <div class="case inv">
+   <div class="case-img">
+    <div class="pc"><div class="barra"><i></i><i></i><i></i></div><img src="img/soft-pc.jpg" alt="Site da Softpostos Recife no computador"></div>
+    <div class="cel"><img src="img/soft-cel.jpg" alt="Site da Softpostos Recife no celular"></div>
+   </div>
+   <div>
+    <span class="no-ar">No ar</span>
+    <h3>Softpostos Recife</h3>
+    <div class="tipo">Sistemas para postos de combustível</div>
+    <p style="margin-top:12px">Site para uma empresa de tecnologia, com área exclusiva para os clientes e um painel em que a própria equipe organiza o site.</p>
+    <ul>
+     <li>Visual escuro e moderno, à altura de uma empresa de tecnologia</li>
+     <li>Área do cliente com login</li>
+     <li>Painel para editar textos e organizar as seções</li>
+     <li>Página de novidades mostrando o sistema com IA</li>
+    </ul>
+    <a class="btn" href="https://softpostosrecife.com.br" target="_blank">Ver site ao vivo ↗</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="redes">
+ <div class="box">
+  <span class="etiqueta">Redes sociais</span>
+  <h2>Posts que fazem<br>o cliente parar de rolar.</h2>
+  <p class="intro">Artes para feed e stories, com a identidade de cada cliente, dicas úteis e chamadas para o WhatsApp.</p>
+  <div class="clientes-redes"><span>Clínica Veterinária Mascotes</span><span>Emy Frios</span></div>
+  <div class="grade-posts">
+   <figure><img loading="lazy" src="img/mascotes-fogos.jpg" alt="Post Clínica Mascotes: fogos de fim de ano"></figure>
+   <figure><img loading="lazy" src="img/emy-apetite.jpg" alt="Post Emy Frios: pizza"></figure>
+   <figure><img loading="lazy" src="img/mascotes-verao.jpg" alt="Post Clínica Mascotes: verão"></figure>
+   <figure><img loading="lazy" src="img/emy-vitrine.jpg" alt="Post Emy Frios: produtos"></figure>
+   <figure><img loading="lazy" src="img/emy-confianca.jpg" alt="Post Emy Frios: qualidade"></figure>
+   <figure><img loading="lazy" src="img/mascotes-natal.jpg" alt="Post Clínica Mascotes: banho e tosa de Natal"></figure>
+   <figure><img loading="lazy" src="img/emy-pedido.jpg" alt="Post Emy Frios: faça seu pedido"></figure>
+   <figure><img loading="lazy" src="img/mascotes-vacina.jpg" alt="Post Clínica Mascotes: vacina em dia"></figure>
+  </div>
+ </div>
+</section>
+
+<section class="processo" id="como">
+ <div class="box">
+  <span class="etiqueta">Como funciona</span>
+  <h2>Simples do começo ao fim.</h2>
+  <p class="intro">Você não precisa entender de tecnologia. A gente conversa, mostra e ajusta até ficar do seu jeito.</p>
+  <div class="passos">
+   <div class="passo"><h3>Conversa</h3><p>Você conta sobre o seu negócio, seus clientes e o que quer alcançar.</p></div>
+   <div class="passo"><h3>Primeira versão</h3><p>Você vê o visual antes de tudo ficar pronto, sem compromisso de aprovar.</p></div>
+   <div class="passo"><h3>Ajustes</h3><p>Mudamos o que for preciso até você dizer: "é isso!".</p></div>
+   <div class="passo"><h3>No ar</h3><p>Site publicado, artes entregues e suporte para o que precisar depois.</p></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="box">
+  <span class="etiqueta">Por que a Remar</span>
+  <h2>Feito por gente,<br>para gente que trabalha.</h2>
+  <div class="difs">
+   <div class="dif"><b>Atendimento direto</b><p>Você fala com quem faz, pelo WhatsApp, sem robô e sem enrolação.</p></div>
+   <div class="dif"><b>Você no controle</b><p>Seu site vem com painel: dá para mudar preços, fotos e textos quando quiser.</p></div>
+   <div class="dif"><b>Tudo combinando</b><p>Site, logo e Instagram com a mesma cara. Seu negócio fica mais profissional e mais lembrado.</p></div>
+  </div>
+ </div>
+</section>
+
+<div class="box" id="contato">
+ <div class="chamada">
+  <div>
+   <h2>Bora remar juntos?</h2>
+   <p>Chama no WhatsApp, conta sobre o seu negócio e receba uma proposta sem compromisso.</p>
+  </div>
+  <a class="btn" href="https://wa.me/5581996107269?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento" target="_blank">Falar no WhatsApp</a>
+ </div>
+</div>
+
+<footer>
+ <div class="box">
+  <img src="img/logo-remar-digital-transparente.png" alt="Remar Digital">
+  <div>Instagram: <a href="https://instagram.com/remardigital7" target="_blank"><b>@remardigital7</b></a> · WhatsApp: <b>(81) 99610-7269</b> · Pernambuco</div>
+  <div>© 2026 Remar Digital</div>
+ </div>
+</footer>
+
+<a class="zap" href="https://wa.me/5581996107269" target="_blank" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.8 11.9 11.9 0 004.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 001.8-1.3 2.2 2.2 0 00.2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+</body>
+</html>
