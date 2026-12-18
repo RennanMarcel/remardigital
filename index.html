@@ -19,6 +19,7 @@
 html{scroll-behavior:smooth}
 body{font-family:Inter,system-ui,sans-serif;color:var(--pr);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
+[hidden]{display:none!important}
 a{color:inherit;text-decoration:none}
 .box{width:min(1160px,92vw);margin:0 auto}
 .btn{display:inline-flex;align-items:center;gap:10px;font-weight:800;border-radius:999px;padding:16px 28px;font-size:16px;transition:transform .15s,box-shadow .15s}
@@ -301,11 +302,11 @@ footer img{height:72px;width:auto}
 <div class="capa" id="topo">
  <div class="box">
   <div>
-   <span class="etiqueta">Sites · Marcas · Redes sociais</span>
-   <h1 style="margin-top:14px">Seu negócio <em>remando</em> pra frente na internet.</h1>
-   <p>A Remar Digital cria sites que vendem, logos que ficam na cabeça e posts que fazem o cliente parar de rolar a tela. Atendemos todo o Brasil.</p>
+   <span class="etiqueta" data-e="capa.etiqueta">Sites · Marcas · Redes sociais</span>
+   <h1 style="margin-top:14px" data-e="capa.titulo">Seu negócio <em>remando</em> pra frente na internet.</h1>
+   <p data-e="capa.texto">A Remar Digital cria sites que vendem, logos que ficam na cabeça e posts que fazem o cliente parar de rolar a tela. Atendemos todo o Brasil.</p>
    <div class="acoes">
-    <a class="btn btn-am ima-alvo" href="https://wa.me/5581996107269?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento" target="_blank"><span class="ima-txt">Quero um orçamento</span></a>
+    <a class="btn btn-am ima-alvo" href="https://wa.me/5581996107269?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento" target="_blank"><span class="ima-txt" data-e="capa.botao">Quero um orçamento</span></a>
     <a class="btn btn-linha" href="#trabalhos">Ver trabalhos</a>
    </div>
    <div class="selos">
@@ -313,8 +314,8 @@ footer img{height:72px;width:auto}
    </div>
   </div>
   <div class="vitrine" aria-hidden="true">
-   <div class="pc"><div class="barra"><i></i><i></i><i></i></div><img src="img/emy-pc.jpg" alt=""></div>
-   <div class="cel"><img src="img/soft-cel.jpg" alt=""></div>
+   <div class="pc"><div class="barra"><i></i><i></i><i></i></div><img data-e="capa.fotoPc" src="img/emy-pc.jpg" alt=""></div>
+   <div class="cel"><img data-e="capa.fotoCel" src="img/soft-cel.jpg" alt=""></div>
   </div>
  </div>
  <svg class="ondas" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 50 C240 0 480 0 720 40 S1200 90 1440 30 V90 H0Z" fill="#fff"/><path d="M0 62 C260 20 470 22 720 55 S1180 96 1440 45" fill="none" stroke="#EDB000" stroke-width="4"/></svg>
@@ -322,25 +323,25 @@ footer img{height:72px;width:auto}
 
 <section id="servicos">
  <div class="box">
-  <span class="etiqueta">O que a gente faz</span>
-  <h2>Tudo que seu negócio precisa<br>para aparecer bem.</h2>
-  <p class="intro">Do site ao post do Instagram, com a mesma cara e o mesmo cuidado.</p>
-  <div class="servicos">
+  <span class="etiqueta" data-e="servicos.etiqueta">O que a gente faz</span>
+  <h2 data-e="servicos.titulo">Tudo que seu negócio precisa<br>para aparecer bem.</h2>
+  <p class="intro" data-e="servicos.intro">Do site ao post do Instagram, com a mesma cara e o mesmo cuidado.</p>
+  <div class="servicos"><!--lista:servicos-->
    <div class="serv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/></svg></div><h3>Sites profissionais</h3><p>Rápidos, bonitos no celular e feitos para o cliente chamar você no WhatsApp.</p></div>
    <div class="serv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></div><h3>Painel para você editar</h3><p>Mude preços, fotos e textos sozinho, sem depender de ninguém. Veja pedidos e visitas.</p></div>
    <div class="serv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l3 12h11l2-8H6"/></svg></div><h3>Catálogo e pedidos</h3><p>Seus produtos organizados, com carrinho que manda o pedido pronto no WhatsApp.</p></div>
    <div class="serv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></div><h3>Logo e identidade visual</h3><p>Uma marca com a cara do seu negócio, em todas as versões que você vai precisar.</p></div>
    <div class="serv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></div><h3>Posts e stories</h3><p>Artes para o Instagram que chamam atenção e mostram o que você vende.</p></div>
-   <div class="serv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/><path d="M2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20"/></svg></div><h3>Domínio e hospedagem</h3><p>A gente cuida do endereço (.com.br), coloca o site no ar e deixa tudo funcionando.</p></div>
+   <div class="serv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/><path d="M2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20"/></svg></div><h3>Domínio e hospedagem</h3><p>A gente cuida do endereço (.com.br), coloca o site no ar e deixa tudo funcionando.</p></div><!--/lista:servicos-->
   </div>
  </div>
 </section>
 
 <section class="cases" id="trabalhos">
  <div class="box">
-  <span class="etiqueta">Trabalhos no ar</span>
-  <h2>Sites que já estão<br>trabalhando pelos clientes.</h2>
-
+  <span class="etiqueta" data-e="trabalhos.etiqueta">Trabalhos no ar</span>
+  <h2 data-e="trabalhos.titulo">Sites que já estão<br>trabalhando pelos clientes.</h2>
+  <!--lista:trabalhos-->
   <div class="case">
    <div class="case-img">
     <div class="pc"><div class="barra"><i></i><i></i><i></i></div><img src="img/emy-pc.jpg" alt="Site da Emy Frios no computador"></div>
@@ -380,16 +381,17 @@ footer img{height:72px;width:auto}
     <a class="btn" href="https://softpostosrecife.com.br" target="_blank">Ver site ao vivo ↗</a>
    </div>
   </div>
+  <!--/lista:trabalhos-->
  </div>
 </section>
 
 <section id="redes">
  <div class="box">
-  <span class="etiqueta">Redes sociais</span>
-  <h2>Posts que fazem<br>o cliente parar de rolar.</h2>
-  <p class="intro">Artes para feed e stories, com a identidade de cada cliente, dicas úteis e chamadas para o WhatsApp.</p>
-  <div class="clientes-redes"><span>Clínica Veterinária Mascotes</span><span>Emy Frios</span></div>
-  <div class="grade-posts">
+  <span class="etiqueta" data-e="redes.etiqueta">Redes sociais</span>
+  <h2 data-e="redes.titulo">Posts que fazem<br>o cliente parar de rolar.</h2>
+  <p class="intro" data-e="redes.intro">Artes para feed e stories, com a identidade de cada cliente, dicas úteis e chamadas para o WhatsApp.</p>
+  <div class="clientes-redes"><!--lista:clientes--><span>Clínica Veterinária Mascotes</span><span>Emy Frios</span><!--/lista:clientes--></div>
+  <div class="grade-posts"><!--lista:posts-->
    <figure><img loading="lazy" src="img/mascotes-fogos.jpg" alt="Post Clínica Mascotes: fogos de fim de ano"></figure>
    <figure><img loading="lazy" src="img/emy-apetite.jpg" alt="Post Emy Frios: pizza"></figure>
    <figure><img loading="lazy" src="img/mascotes-verao.jpg" alt="Post Clínica Mascotes: verão"></figure>
@@ -397,16 +399,16 @@ footer img{height:72px;width:auto}
    <figure><img loading="lazy" src="img/emy-confianca.jpg" alt="Post Emy Frios: qualidade"></figure>
    <figure><img loading="lazy" src="img/mascotes-natal.jpg" alt="Post Clínica Mascotes: banho e tosa de Natal"></figure>
    <figure><img loading="lazy" src="img/emy-pedido.jpg" alt="Post Emy Frios: faça seu pedido"></figure>
-   <figure><img loading="lazy" src="img/mascotes-vacina.jpg" alt="Post Clínica Mascotes: vacina em dia"></figure>
+   <figure><img loading="lazy" src="img/mascotes-vacina.jpg" alt="Post Clínica Mascotes: vacina em dia"></figure><!--/lista:posts-->
   </div>
  </div>
 </section>
 
 <section id="interacoes">
  <div class="box">
-  <span class="etiqueta">Interações</span>
-  <h2>Sites que dão vontade<br>de clicar.</h2>
-  <p class="intro">Pequenos movimentos deixam o site com cara de profissional e mais fácil de usar. Toque, segure e passe o mouse: tudo aqui funciona de verdade.</p>
+  <span class="etiqueta" data-e="interacoes.etiqueta">Interações</span>
+  <h2 data-e="interacoes.titulo">Sites que dão vontade<br>de clicar.</h2>
+  <p class="intro" data-e="interacoes.intro">Pequenos movimentos deixam o site com cara de profissional e mais fácil de usar. Toque, segure e passe o mouse: tudo aqui funciona de verdade.</p>
   <div class="d-grade">
 
    <div class="d-card">
@@ -554,26 +556,26 @@ footer img{height:72px;width:auto}
 
 <section class="processo" id="como">
  <div class="box">
-  <span class="etiqueta">Como funciona</span>
-  <h2>Simples do começo ao fim.</h2>
-  <p class="intro">Você não precisa entender de tecnologia. A gente conversa, mostra e ajusta até ficar do seu jeito.</p>
-  <div class="passos">
+  <span class="etiqueta" data-e="como.etiqueta">Como funciona</span>
+  <h2 data-e="como.titulo">Simples do começo ao fim.</h2>
+  <p class="intro" data-e="como.intro">Você não precisa entender de tecnologia. A gente conversa, mostra e ajusta até ficar do seu jeito.</p>
+  <div class="passos"><!--lista:passos-->
    <div class="passo"><h3>Conversa</h3><p>Você conta sobre o seu negócio, seus clientes e o que quer alcançar.</p></div>
    <div class="passo"><h3>Primeira versão</h3><p>Você vê o visual antes de tudo ficar pronto, sem compromisso de aprovar.</p></div>
    <div class="passo"><h3>Ajustes</h3><p>Mudamos o que for preciso até você dizer: "é isso!".</p></div>
-   <div class="passo"><h3>No ar</h3><p>Site publicado, artes entregues e suporte para o que precisar depois.</p></div>
+   <div class="passo"><h3>No ar</h3><p>Site publicado, artes entregues e suporte para o que precisar depois.</p></div><!--/lista:passos-->
   </div>
  </div>
 </section>
 
 <section>
  <div class="box">
-  <span class="etiqueta">Por que a Remar</span>
-  <h2>Feito por gente,<br>para gente que trabalha.</h2>
-  <div class="difs">
+  <span class="etiqueta" data-e="porque.etiqueta">Por que a Remar</span>
+  <h2 data-e="porque.titulo">Feito por gente,<br>para gente que trabalha.</h2>
+  <div class="difs"><!--lista:difs-->
    <div class="dif"><b>Atendimento direto</b><p>Você fala com quem faz, pelo WhatsApp, sem robô e sem enrolação.</p></div>
    <div class="dif"><b>Você no controle</b><p>Seu site vem com painel: dá para mudar preços, fotos e textos quando quiser.</p></div>
-   <div class="dif"><b>Tudo combinando</b><p>Site, logo e Instagram com a mesma cara. Seu negócio fica mais profissional e mais lembrado.</p></div>
+   <div class="dif"><b>Tudo combinando</b><p>Site, logo e Instagram com a mesma cara. Seu negócio fica mais profissional e mais lembrado.</p></div><!--/lista:difs-->
   </div>
  </div>
 </section>
@@ -581,18 +583,18 @@ footer img{height:72px;width:auto}
 <div class="box" id="contato">
  <div class="chamada">
   <div>
-   <h2>Bora remar juntos?</h2>
-   <p>Chama no WhatsApp, conta sobre o seu negócio e receba uma proposta sem compromisso.</p>
+   <h2 data-e="contato.titulo">Bora remar juntos?</h2>
+   <p data-e="contato.texto">Chama no WhatsApp, conta sobre o seu negócio e receba uma proposta sem compromisso.</p>
   </div>
-  <a class="btn ima-alvo" href="https://wa.me/5581996107269?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento" target="_blank"><span class="ima-txt">Falar no WhatsApp</span></a>
+  <a class="btn ima-alvo" href="https://wa.me/5581996107269?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento" target="_blank"><span class="ima-txt" data-e="contato.botao">Falar no WhatsApp</span></a>
  </div>
 </div>
 
 <footer>
  <div class="box">
   <img src="img/logo-remar-digital-transparente.png" alt="Remar Digital">
-  <div>Instagram: <a href="https://instagram.com/remardigital7" target="_blank"><b>@remardigital7</b></a> · WhatsApp: <b>(81) 99610-7269</b> · Atendemos todo o Brasil</div>
-  <div>© 2026 Remar Digital</div>
+  <div>Instagram: <a href="https://instagram.com/remardigital7" target="_blank"><b data-e="rodape.insta">@remardigital7</b></a> · WhatsApp: <b data-e="rodape.whats">(81) 99610-7269</b> · <span data-e="rodape.frase">Atendemos todo o Brasil</span></div>
+  <div data-e="rodape.direitos">© 2026 Remar Digital</div>
  </div>
 </footer>
 
