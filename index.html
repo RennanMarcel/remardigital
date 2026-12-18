@@ -262,12 +262,8 @@ footer img{height:72px;width:auto}
 @media (max-width:1000px){.d-grade{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:680px){.d-grade{grid-template-columns:1fr}}
 @media (max-width:420px){.zap-menu{min-width:0;width:calc(100vw - 44px)}}
-@media (prefers-reduced-motion: reduce){
- html{scroll-behavior:auto}
- .foto.carregando::after,.d-esq::after,.d-spinner,.foto.revelada img,.d-prod.pronto .d-real{animation:none}
- .d-check{animation:none;stroke-dashoffset:0}
- .zap>svg,.zap-menu,.zap-menu a,.d-enviar::before,.d-fab,.d-fab-menu,.d-fab-menu button,.d-busca,.d-x,.d-trilha{transition:none!important}
-}
+/* Só a rolagem segue a preferência de menos movimento; os efeitos pequenos ficam sempre ligados (há PCs com as animações do Windows desligadas). */
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 
 @media (max-width:900px){
  nav{display:none}.menu-cel{display:block}
@@ -616,10 +612,7 @@ footer img{height:72px;width:auto}
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const mqMov = matchMedia('(prefers-reduced-motion: reduce)');
-const reduz = () => mqMov.matches;
-const d = ms => reduz() ? 0 : ms;
-const mouseFino = matchMedia('(pointer: fine)').matches;
+const temMouse = matchMedia('(any-pointer: fine)').matches;
 
 /* ---------- 3 · botão ímã ---------- */
 function ima(el) {
@@ -640,14 +633,14 @@ function ima(el) {
     if (!r.width) return;
     const L = r.left - pos.x, T = r.top - pos.y, R = r.right - pos.x, B = r.bottom - pos.y;
     const dentro = e.clientX > L - 80 && e.clientX < R + 80 && e.clientY > T - 80 && e.clientY < B + 80;
-    if (dentro && !reduz()) {
+    if (dentro) {
       alvo.x = clamp((e.clientX - (L + R) / 2) * 0.12, -12, 12);
       alvo.y = clamp((e.clientY - (T + B) / 2) * 0.2, -10, 10);
     } else { alvo.x = 0; alvo.y = 0; }
     if (!rodando && (alvo.x || alvo.y || pos.x || pos.y)) { rodando = true; requestAnimationFrame(passo); }
   }, { passive: true });
 }
-if (mouseFino) $$('.ima-alvo').forEach(ima);
+if (temMouse) $$('.ima-alvo').forEach(ima);
 else $('#d-ima-aviso').innerHTML = '<b>No celular</b> o botão fica parado de propósito. Abra no computador para ver o ímã.';
 
 /* ---------- 4 · menu do celular em cascata ---------- */
@@ -657,10 +650,10 @@ function cascata(painel, botao, itens, opcoes) {
     ocupado = true; opcoes.mostrar(); painel.inert = true;
     botao.setAttribute('aria-expanded', 'true'); botao.setAttribute('aria-label', 'Fechar menu'); botao.textContent = '✕';
     const ans = [
-      painel.animate([{ opacity: 0 }, { opacity: 1 }], { duration: d(200), easing: 'ease-out' }),
+      painel.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' }),
       ...itens.map((a, i) => a.animate(
         [{ transform: 'translateX(-28px)', opacity: 0 }, { transform: 'none', opacity: 1 }],
-        { duration: d(380), delay: d(i * 55), easing: 'cubic-bezier(0,0,.2,1)', fill: 'backwards' }))
+        { duration: 380, delay: i * 55, easing: 'cubic-bezier(0,0,.2,1)', fill: 'backwards' }))
     ];
     await Promise.all(ans.map(a => a.finished));
     painel.inert = false; aberto = true; ocupado = false;
@@ -671,9 +664,9 @@ function cascata(painel, botao, itens, opcoes) {
     botao.setAttribute('aria-expanded', 'false'); botao.setAttribute('aria-label', 'Abrir menu'); botao.textContent = '☰';
     const ans = itens.map((a, i) => a.animate(
       [{ transform: 'none', opacity: 1 }, { transform: 'translateX(-110%)', opacity: 0 }],
-      { duration: d(340), delay: d(i * 55), easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }));
+      { duration: 340, delay: i * 55, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }));
     await Promise.all(ans.map(a => a.finished));
-    await painel.animate([{ opacity: 1 }, { opacity: 0 }], { duration: d(150), fill: 'forwards' }).finished;
+    await painel.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, fill: 'forwards' }).finished;
     opcoes.esconder();
     painel.getAnimations({ subtree: true }).forEach(a => a.cancel());
     painel.inert = false; aberto = false; ocupado = false;
@@ -734,9 +727,8 @@ function criaBalao(el, caixa) {
   function passo() {
     v.x += (a.x - p.x) * 0.12; v.y += (a.y - p.y) * 0.12;
     v.x *= 0.74; v.y *= 0.74; p.x += v.x; p.y += v.y;
-    const rAlvo = reduz() ? 0 : clamp(-v.x * 0.8, -6, 6);
+    const rAlvo = clamp(-v.x * 0.8, -6, 6);
     rv += (rAlvo - rot) * 0.18; rv *= 0.78; rot += rv;
-    if (reduz()) rot = 0;
     el.style.transform = `translate(${p.x}px,${p.y}px) rotate(${rot}deg)`;
     const parado = Math.abs(v.x) + Math.abs(v.y) + Math.abs(rv) + Math.abs(rot) < 0.02 && Math.abs(a.x - p.x) + Math.abs(a.y - p.y) < 0.05;
     if (parado) { rodando = false; return; }
@@ -789,7 +781,7 @@ tg.addEventListener('click', () => {
     { transform: `translateX(${(de + para) / 2}px) scale(1.5,.78)`, offset: .45 },
     { transform: `translateX(${para + 3 * dir}px) scale(.9,1.08)`, offset: .78 },
     { transform: `translateX(${para}px) scale(1,1)` }
-  ], { duration: d(420), easing: 'cubic-bezier(.3,.7,.4,1)' });
+  ], { duration: 420, easing: 'cubic-bezier(.3,.7,.4,1)' });
 });
 
 /* 2 · segurar para confirmar */
@@ -798,7 +790,7 @@ const DUR = 1200;
 let segTempo = null, segPronto = false;
 function segComecar() {
   if (segPronto || segTempo) return;
-  enche.style.transition = `transform ${DUR}ms ${reduz() ? 'steps(6,end)' : 'linear'}`;
+  enche.style.transition = `transform ${DUR}ms linear`;
   enche.style.transform = 'scaleX(1)';
   segTempo = setTimeout(segConfirmar, DUR);
   segEst.textContent = 'Segurando...';
@@ -806,7 +798,7 @@ function segComecar() {
 function segSoltar() {
   if (segPronto || !segTempo) return;
   clearTimeout(segTempo); segTempo = null;
-  enche.style.transition = `transform ${d(220)}ms ease-out`;
+  enche.style.transition = `transform 220ms ease-out`;
   enche.style.transform = 'scaleX(0)';
   segEst.textContent = 'Soltou antes: nada aconteceu.';
 }
